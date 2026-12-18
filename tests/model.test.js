@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {locations} from '../data.js';import {filterPlaces,sumExpenses,toggleItem,readState} from '../model.js';
+test('search ignores case and surrounding whitespace',()=>assert.equal(filterPlaces(locations,{query:' WILLOW PARK '})[0].id,'l1'));
+test('category filters by feature, not primary category',()=>assert.ok(filterPlaces(locations,{category:'changing'}).some(p=>p.id==='l1')));
+test('personalized filters require all chosen preferences',()=>assert.deepEqual(filterPlaces(locations,{preferences:['quiet','restroom'],personalized:true}).map(p=>p.id),['l8']));
+test('unknown search returns no places',()=>assert.equal(filterPlaces(locations,{query:'nonexistent'}).length,0));
+test('saved item toggle is reversible',()=>assert.deepEqual(toggleItem(toggleItem([],'a'),'a'),[]));
+test('expense total handles numeric values',()=>assert.equal(sumExpenses([{cost:12.5},{cost:'3.5'},{cost:'invalid'}]),16));
+test('state recovers from invalid storage',()=>assert.deepEqual(readState({getItem:()=>'{'}).saved,[]));
+test('state preserves saved places',()=>assert.deepEqual(readState({getItem:()=>JSON.stringify({saved:['l1']})}).saved,['l1']));
