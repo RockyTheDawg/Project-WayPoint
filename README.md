@@ -63,7 +63,7 @@ Always looking for opportunities to learn and grow!
 <div align="center">
 
 <a href="https://rocksishungry.com">
-  <img src="https://raw.githubusercontent.com/RockyTheDawg/rocksishungry/main/assets/site%20logo%202.png" width="55" align="center" alt="rocksishungry Logo"/>
+  <img src="https://rocksishungry.com/assets/apple-touch-icon.png" width="55" align="center" alt="rocksishungry Logo"/>
   <strong>rocksishungry</strong>
 </a>
 
