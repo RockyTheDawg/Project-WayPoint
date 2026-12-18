@@ -34,69 +34,37 @@ Always looking for opportunities to learn and grow!
 <h2 align="center">The tools I use!</h2>
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="40" alt="Git"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" width="40" alt="Visual Studio"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xcode/xcode-original.svg" width="40" alt="Xcode"/>
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg" width="40" alt="Android Studio"/>
+  <a><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="40" alt="Git"/></a>
+  <a><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" width="40" alt="Visual Studio"/></a>
+  <a><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xcode/xcode-original.svg" width="40" alt="Xcode"/></a>
+  <a><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg" width="40" alt="Android Studio"/></a>
+  <a><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="40" alt="HTML"/></a>
+  <a><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="40" alt="CSS"/></a>
 </p>
 
 ---
 
 <h2 align="center">Current Projects</h2>
 
-<h3 align="center">StudentSquare (A college marketplace - Coming soon!</h3>
+<p align="center">
+  <a><img src="https://raw.githubusercontent.com/RockyTheDawg/Rocky-Digital-Media/main/assets/tab-logo.png" width="55" align="center" alt="Rocky Digital Media logo"/></a>
+  <a href="https://www.rockydigitalmedia.com"><strong>Rocky Digital Media</strong></a>
+</p>
 
-<h3 align="center">Rocky Digital Media</h3>
-
-<div align="center">
-
-<a href="https://www.rockydigitalmedia.com">
-  <img src="https://raw.githubusercontent.com/RockyTheDawg/Rocky-Digital-Media/main/assets/tab-logo.png" width="55" align="center" alt="Rocky Digital Media Logo"/>
-  <strong>Rocky Digital Media</strong>
-</a>
-
-</div>
-
-
-<h3 align="center">rocksishungry</h3>
-
-<div align="center">
-
-<a href="https://rocksishungry.com">
-  <img src="https://rocksishungry.com/assets/apple-touch-icon.png" width="55" align="center" alt="rocksishungry Logo"/>
-  <strong>rocksishungry</strong>
-</a>
-
-</div>
-
-
----
-
-
-</div>
+<p align="center">
+  <a><img src="https://rocksishungry.com/assets/apple-touch-icon.png" width="55" align="center" alt="rocksishungry logo"/></a>
+  <a href="https://rocksishungry.com"><strong>rocksishungry</strong></a>
+</p>
 
 ---
 
 <h2 align="center">Connect With Me</h2>
 
-<div align="center">
-
-  <a href="https://discord.com/">
-    <img src="https://raw.githubusercontent.com/RockyTheDawg/rocksishungry/main/assets/discord-logo.png" width="35" alt="Discord Logo"/>
-  </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://t.me/rockythedog100">
-    <img src="https://raw.githubusercontent.com/RockyTheDawg/rocksishungry/main/assets/telegram-white.svg" width="35" alt="Telegram Logo"/>
-  </a>
-
-  <p align="center">
-    <strong>Discord:</strong> <code>rockythedog</code>
-    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-    <strong></strong> <a href="https://t.me/rockythedog100">Rocky's Telegram</a>
-  </p>
-
-</div>
-
+<p align="center">
+  <a><img src="https://raw.githubusercontent.com/RockyTheDawg/rocksishungry/main/assets/discord-logo.png" width="35" alt="Discord logo"/></a>
+  <br/>
+  <strong>Discord:</strong> <code>rockythedog</code>
+</p>
 
 ---
 
