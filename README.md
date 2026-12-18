@@ -34,12 +34,12 @@ Always looking for opportunities to learn and grow!
 <h2 align="center">The tools I use!</h2>
 
 <p align="center">
-  <a><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="40" alt="Git"/></a>
-  <a><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" width="40" alt="Visual Studio"/></a>
-  <a><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xcode/xcode-original.svg" width="40" alt="Xcode"/></a>
-  <a><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg" width="40" alt="Android Studio"/></a>
-  <a><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="40" alt="HTML"/></a>
-  <a><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="40" alt="CSS"/></a>
+  <picture><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" width="40" alt="Git"/></picture>
+  <picture><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/visualstudio/visualstudio-plain.svg" width="40" alt="Visual Studio"/></picture>
+  <picture><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xcode/xcode-original.svg" width="40" alt="Xcode"/></picture>
+  <picture><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/androidstudio/androidstudio-original.svg" width="40" alt="Android Studio"/></picture>
+  <picture><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" width="40" alt="HTML"/></picture>
+  <picture><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" width="40" alt="CSS"/></picture>
 </p>
 
 ---
@@ -47,12 +47,12 @@ Always looking for opportunities to learn and grow!
 <h2 align="center">Current Projects</h2>
 
 <p align="center">
-  <a><img src="https://raw.githubusercontent.com/RockyTheDawg/Rocky-Digital-Media/main/assets/tab-logo.png" width="55" align="center" alt="Rocky Digital Media logo"/></a>
+  <picture><img src="https://raw.githubusercontent.com/RockyTheDawg/Rocky-Digital-Media/main/assets/tab-logo.png" width="55" align="center" alt="Rocky Digital Media logo"/></picture>
   <a href="https://www.rockydigitalmedia.com"><strong>Rocky Digital Media</strong></a>
 </p>
 
 <p align="center">
-  <a><img src="https://rocksishungry.com/assets/apple-touch-icon.png" width="55" align="center" alt="rocksishungry logo"/></a>
+  <picture><img src="https://rocksishungry.com/assets/apple-touch-icon.png" width="55" align="center" alt="rocksishungry logo"/></picture>
   <a href="https://rocksishungry.com"><strong>rocksishungry</strong></a>
 </p>
 
@@ -61,7 +61,7 @@ Always looking for opportunities to learn and grow!
 <h2 align="center">Connect With Me</h2>
 
 <p align="center">
-  <a><img src="https://raw.githubusercontent.com/RockyTheDawg/rocksishungry/main/assets/discord-logo.png" width="35" alt="Discord logo"/></a>
+  <picture><img src="https://raw.githubusercontent.com/RockyTheDawg/rocksishungry/main/assets/discord-logo.png" width="35" alt="Discord logo"/></picture>
   <br/>
   <strong>Discord:</strong> <code>rockythedog</code>
 </p>
