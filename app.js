@@ -10,7 +10,7 @@ const allPlaces=()=>[...locations,...state.contributions];
 const placeBy=id=>allPlaces().find(p=>p.id===id);
 const page=()=>pages.some(p=>p[0]===location.hash.slice(1))?location.hash.slice(1):'explore';
 const go=p=>{if(page()===p)render();else location.hash=p};
-function save(){try{localStorage.setItem('waypoint-v1',JSON.stringify(state));return true}catch{notify('Storage unavailable or full. Changes may not survive reload.');return false}}
+function save(next=state){try{localStorage.setItem('waypoint-v1',JSON.stringify(next));state=next;return true}catch{notify(next===state?'Storage unavailable or full. Changes may not survive reload.':'Could not save on this device. Storage is unavailable or full.');return false}}
 function notify(message){toastEl.textContent=message;toastEl.classList.add('show');clearTimeout(timer);timer=setTimeout(()=>toastEl.classList.remove('show'),3500)}
 function applySettings(){
  const root=document.documentElement;
@@ -58,8 +58,17 @@ function switcher(k,label){return '<button class="switch" role="switch" aria-lab
 function openDialog(title,html){dialog.innerHTML='<div class="dialog-head"><h2 id="dialog-title">'+title+'</h2><button type="button" data-action="close" aria-label="Close dialog">×</button></div><div class="dialog-body">'+html+'</div>';if(!dialog.open)dialog.showModal()}
 function detail(id){const p=placeBy(id);if(!p)return;openDialog(esc(p.name),'<p>'+esc(p.address)+' · '+esc(p.source)+'</p><p>'+esc(p.description)+'</p><div class="tag-row">'+tags(p.features)+'</div><p class="status-note">Fictional or local-only information; not verified for real-world use.</p>'+(p.photo?'<img alt="Submitted location photo" src="'+esc(p.photo)+'" style="max-width:100%;border-radius:12px">':'')+'<div class="row-actions">'+button(state.saved.includes(id)?'♥ Remove from saved':'♡ Save place','save-dialog',id,'primary')+button('Add review','review',id)+button('Report issue','report',id)+'</div><h3 style="margin-top:20px">Local reviews</h3>'+state.reviews.filter(r=>r.place===id).map(r=>'<p>'+esc(r.text)+'</p>').join('')+(!state.reviews.some(r=>r.place===id)?'<p>No local reviews yet.</p>':''))}
 function exportJSON(data,name){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+// Keep other trip forms intact when a planner edit redraws the view.
+function renderPreservingTripForms(submittedForm){
+ const forms=Array.from(app.querySelectorAll('#view form[data-form]')).filter(form=>form!==submittedForm);
+ render();
+ for(const form of forms){
+  app.querySelector('#view form[data-form="'+form.dataset.form+'"]')?.replaceWith(form);
+ }
+}
 function update(){save();render()}
-async function offline(){openDialog('Offline access','<p>Checking the offline cache…</p>');if(!('serviceWorker'in navigator)){openDialog('Offline access','<p>This browser does not support offline caching. Your local data can still be exported.</p>');return}try{const cache=await caches.open('waypoint-v1');const ready=await cache.match(new URL('./index.html',location.href));openDialog('Offline access','<p>'+(ready?'✓ The app files are cached on this device.':'The app has not finished caching. Open via HTTPS or localhost and reload while online.')+'</p><p>Demo maps, event schedules, saved places and trip data are stored locally. Live data and real map downloads are not available in this prototype.</p>'+button('Export local data','export-all'))}catch{openDialog('Offline access','<p>Offline cache could not be checked. Use localhost or HTTPS and try again.</p>')}}
+function withTrip(trip){return {...state,trips:state.trips.map(t=>t.id===trip.id?trip:t)}}
+async function offline(){openDialog('Offline access','<p>Checking the offline cache…</p>');if(!('serviceWorker'in navigator)){openDialog('Offline access','<p>This browser does not support offline caching. Your local data can still be exported.</p>');return}try{const ready=await caches.match(new URL('./index.html',location.href),{cacheName:'waypoint-v2'});openDialog('Offline access','<p>'+(ready?'✓ The app files are cached on this device.':'The app has not finished caching. Open via HTTPS or localhost and reload while online.')+'</p><p>Demo maps, event schedules, saved places and trip data are stored locally. Live data and real map downloads are not available in this prototype.</p>'+button('Export local data','export-all'))}catch{openDialog('Offline access','<p>Offline cache could not be checked. Use localhost or HTTPS and try again.</p>')}}
 const formActions='<div class="form-actions"><button type="button" class="outline" data-action="close">Cancel</button><button class="primary">Save</button></div>';
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.action,id=b.dataset.id;
@@ -72,20 +81,20 @@ document.addEventListener('click',e=>{
  case'pin':selected=id;updateResults();break;
  case'place':selected=id;if(page()==='explore')updateResults();detail(id);break;
  case'zoom':zoom=id==='reset'?1:Math.min(1.8,Math.max(1,zoom+(id==='in'?.2:-.2)));updateResults();break;
- case'save-place':case'save-dialog':state.saved=toggleItem(state.saved,id);update();notify(state.saved.includes(id)?'Place saved':'Place removed');if(a==='save-dialog')detail(id);break;
- case'schedule':state.schedule=toggleItem(state.schedule,id);update();notify(state.schedule.includes(id)?'Session saved':'Session removed');break;
+ case'save-place':case'save-dialog':if(save({...state,saved:toggleItem(state.saved,id)})){render();notify(state.saved.includes(id)?'Place saved':'Place removed');if(a==='save-dialog')detail(id)}break;
+ case'schedule':if(save({...state,schedule:toggleItem(state.schedule,id)})){render();notify(state.schedule.includes(id)?'Session saved':'Session removed')}break;
  case'room':{const r=venue[Number(id)];openDialog(esc(r[0]),'<p>'+esc(r[1])+'</p><p>Fictional facility example; no verified accessibility claim.</p>');break}
  case'new-trip':openDialog('Create a trip','<form class="form" data-form="trip"><label>Trip name<input name="name" required maxlength="100"></label><label>Destination<input name="destination" required maxlength="120"></label><label>Start date<input name="start" type="date"></label><label>End date<input name="end" type="date"></label>'+formActions+'</form>');break;
  case'open-trip':tripId=id;render();break;
  case'back-trips':tripId='';render();break;
  case'delete-trip':openDialog('Delete this trip?','<p>This removes the trip and its locally saved details.</p>'+button('Delete trip','confirm-delete',id,'primary'));break;
  case'confirm-delete':state.trips=state.trips.filter(t=>t.id!==id);tripId='';dialog.close();update();break;
- case'remove-pack':case'remove-itinerary':case'remove-expense':{const t=state.trips.find(t=>t.id===tripId);const k={'remove-pack':'packing','remove-itinerary':'itinerary','remove-expense':'expenses'}[a];t[k]=t[k].filter(i=>i.id!==id);update();break}
+ case'remove-pack':case'remove-itinerary':case'remove-expense':{const t=state.trips.find(t=>t.id===tripId);const k={'remove-pack':'packing','remove-itinerary':'itinerary','remove-expense':'expenses'}[a];if(t&&save(withTrip({...t,[k]:t[k].filter(i=>i.id!==id)})))renderPreservingTripForms();break}
  case'setting':state[id]=!state[id];update();document.querySelector('[data-action=setting][data-id="'+id+'"]')?.focus();break;
  case'export-trip':exportJSON(state.trips.find(t=>t.id===id),'waypoint-trip.json');break;
  case'export-all':exportJSON(state,'waypoint-data.json');notify('Export created');break;
  case'clear-data':openDialog('Clear all local data?','<p>This permanently removes your saved places, trips, preferences and contributions from this browser.</p>'+button('Clear all data','confirm-clear','','primary'));break;
- case'confirm-clear':localStorage.removeItem('waypoint-v1');state=readState(localStorage);tripId='';dialog.close();render();notify('Local data cleared');break;
+ case'confirm-clear':try{localStorage.removeItem('waypoint-v1')}catch{notify('Local data could not be cleared.');break}state=readState(localStorage);tripId='';dialog.close();render();notify('Local data cleared');break;
  case'offline':offline();break;
  case'contribute':openDialog('Suggest a location','<p>Submissions are private, local-only examples in this prototype. Do not upload personal or sensitive images.</p><form class="form" data-form="contribute"><label>Place name<input name="name" required maxlength="100"></label><label>Address or area<input name="address" required maxlength="160"></label><label>Facility type<select name="type">'+categories.slice(1).map(([k,n])=>'<option value="'+k+'">'+n+'</option>').join('')+'</select></label><label>Details<textarea name="description" required maxlength="500"></textarea></label><label>Optional photo (JPEG, PNG or WebP, max 1 MB)<input name="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>'+formActions+'</form>');break;
  case'review':case'report':openDialog(a==='review'?'Add a local review':'Report incorrect information','<form class="form" data-form="'+a+'" data-id="'+esc(id)+'"><p>Your submission stays on this device and is not sent to any organizer.</p><label>Details<textarea name="text" required maxlength="700"></textarea></label>'+formActions+'</form>');break;
@@ -96,15 +105,33 @@ document.addEventListener('change',e=>{const el=e.target,a=el.dataset.action,id=
 document.addEventListener('submit',async e=>{
  const f=e.target;if(!f.dataset.form)return;e.preventDefault();const d=Object.fromEntries(new FormData(f)),type=f.dataset.form,t=state.trips.find(x=>x.id===tripId);
  for(const key of ['name','destination','address','description','text'])if(typeof d[key]==='string'&&!d[key].trim()){notify('Please enter a value.');return}
- if(type==='trip'){if(d.start&&d.end&&d.end<d.start){notify('End date must be after the start date.');return}const newTrip={id:uid(),name:d.name.trim(),destination:d.destination.trim(),start:d.start,end:d.end,packing:[],itinerary:[],expenses:[],notes:''};state.trips.push(newTrip);tripId=newTrip.id;dialog.close()}
- else if(type==='packing'&&t)t.packing.push({id:uid(),name:d.name.trim(),done:false});
- else if(type==='itinerary'&&t)t.itinerary.push({id:uid(),kind:d.kind,name:d.name.trim(),detail:d.detail});
- else if(type==='expense'&&t)t.expenses.push({id:uid(),name:d.name.trim(),cost:Number(d.cost)});
- else if(type==='notes'&&t)t.notes=d.notes;
- else if(type==='contribute'){let photo='';if(d.photo?.size){if(d.photo.size>1e6||!['image/jpeg','image/png','image/webp'].includes(d.photo.type)){notify('Choose a supported image under 1 MB.');return}try{photo=await new Promise((res,rej)=>{const reader=new FileReader();reader.onload=()=>res(reader.result);reader.onerror=rej;reader.readAsDataURL(d.photo)})}catch{notify('Could not read that image.');return}}state.contributions.push({id:uid(),name:d.name.trim(),address:d.address.trim(),type:d.type,features:[d.type],description:d.description.trim(),source:'Local community submission',photo});dialog.close()}
- else if(type==='review'||type==='report'){state[type==='review'?'reviews':'reports'].push({id:uid(),place:f.dataset.id,text:d.text.trim(),date:new Date().toISOString()});dialog.close()}
- update();notify(type==='report'?'Report saved locally':'Saved on this device');
+ let next,newTrip;
+ if(type==='trip'){
+  if(d.start&&d.end&&d.end<d.start){notify('End date must be after the start date.');return}
+  newTrip={id:uid(),name:d.name.trim(),destination:d.destination.trim(),start:d.start,end:d.end,packing:[],itinerary:[],expenses:[],notes:''};
+  next={...state,trips:[...state.trips,newTrip]};
+ }
+ else if(type==='packing'&&t)next=withTrip({...t,packing:[...t.packing,{id:uid(),name:d.name.trim(),done:false}]});
+ else if(type==='itinerary'&&t)next=withTrip({...t,itinerary:[...t.itinerary,{id:uid(),kind:d.kind,name:d.name.trim(),detail:d.detail}]});
+ else if(type==='expense'&&t)next=withTrip({...t,expenses:[...t.expenses,{id:uid(),name:d.name.trim(),cost:Number(d.cost)}]});
+ else if(type==='notes'&&t)next=withTrip({...t,notes:d.notes});
+ else if(type==='contribute'){
+  let photo='';
+  if(d.photo?.size){if(d.photo.size>1e6||!['image/jpeg','image/png','image/webp'].includes(d.photo.type)){notify('Choose a supported image under 1 MB.');return}try{photo=await new Promise((res,rej)=>{const reader=new FileReader();reader.onload=()=>res(reader.result);reader.onerror=rej;reader.readAsDataURL(d.photo)})}catch{notify('Could not read that image.');return}}
+  if(!f.isConnected||!dialog.open)return;
+  next={...state,contributions:[...state.contributions,{id:uid(),name:d.name.trim(),address:d.address.trim(),type:d.type,features:[d.type],description:d.description.trim(),source:'Local community submission',photo}]};
+ }
+ else if(type==='review'||type==='report'){
+  const key=type==='review'?'reviews':'reports';
+  next={...state,[key]:[...state[key],{id:uid(),place:f.dataset.id,text:d.text.trim(),date:new Date().toISOString()}]};
+ }
+ if(!next||!save(next))return;
+ if(newTrip)tripId=newTrip.id;
+ if(dialog.contains(f)){dialog.close();render()}
+ else renderPreservingTripForms(f);
+ notify(type==='report'?'Report saved locally':'Saved on this device');
 });
+document.querySelector('.skip').addEventListener('click',e=>{e.preventDefault();document.querySelector('#main').focus()});
 window.addEventListener('hashchange',()=>{render();document.querySelector('#main').focus()});
 window.addEventListener('online',()=>{const el=document.querySelector('#connection');if(el)el.textContent='Online'});
 window.addEventListener('offline',()=>{const el=document.querySelector('#connection');if(el)el.textContent='Offline';notify('Offline — local features remain available')});
